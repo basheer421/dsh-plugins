@@ -1,0 +1,23 @@
+{
+  "name": "dsh-taskman",
+  "version": "0.2.0",
+  "description": "Task Manager for DeepSeek Harness: CPU and memory of every DSH process with 10 minutes of history, what the page is animating, and which code causes slow frames.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "lib/client.js", "cordis.patch.yml", "locale/*.json", "docs", "icon.svg"],
+  "license": "MIT",
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "inject": ["@deepseek-ai/dsh-client-ui-layout", "@deepseek-ai/dsh-client-ui-sidebar"],
+      "platform": "web"
+    }
+  }
+}

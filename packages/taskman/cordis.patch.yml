@@ -1,0 +1,5 @@
+# Task Manager: "Tasks" in the left rail. The host samples DSH's process tree every 5 s (ps) and
+# keeps 10 minutes; the page records slow frames and running animations passively.
+- insert:
+    - id: taskman
+      name: dsh-taskman

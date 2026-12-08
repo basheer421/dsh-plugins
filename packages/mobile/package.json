@@ -1,0 +1,25 @@
+{
+  "name": "dsh-mobile",
+  "version": "0.1.0",
+  "description": "Makes the DeepSeek Harness web page feel like a native app on a phone: finger-sized controls, keyboard-aware layout, no pull-to-refresh, and an install manifest that matches the theme.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "lib/client.js", "cordis.patch.yml", "locale/*.json", "icon.svg"],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  }
+}

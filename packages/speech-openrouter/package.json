@@ -1,0 +1,18 @@
+{
+  "name": "dsh-speech-openrouter",
+  "version": "0.2.0",
+  "description": "Speech recognizers for DeepSeek Harness Voice Input: Handy on this Mac (local, the model picked in Handy) and Mistral Voxtral via OpenRouter (cloud).",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "cordis.patch.yml"],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

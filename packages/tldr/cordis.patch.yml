@@ -1,0 +1,4 @@
+# Mounted by profiles that list this bundle. Needs OPENROUTER_API_KEY in ~/.config/transcribe/env.
+- insert:
+    - id: tldr
+      name: dsh-tldr

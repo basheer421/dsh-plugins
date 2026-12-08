@@ -1,0 +1,23 @@
+{
+  "name": "dsh-themes",
+  "version": "0.5.0",
+  "description": "Theme pack for the DeepSeek Harness GUI (Sakura, Damascus, Desert Night, Pocket) with a picker on the brand seal.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "lib/client.js", "cordis.patch.yml"],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  }
+}

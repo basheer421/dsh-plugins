@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Mobile",
+    "description": "On a phone, gives buttons and session rows finger-sized tap areas, keeps the composer above the keyboard, stops pull-to-refresh from reloading mid-session, adds gestures (swipe right opens the sidebar or closes the right panel, swipe left opens the right panel or closes the sidebar, back closes whichever is open instead of leaving the app), and serves an install manifest in the current theme's colors so the home-screen app opens without a white flash. Desktop and mouse browsers are unchanged."
+  }
+}

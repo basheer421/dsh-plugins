@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "TL;DR voice",
+    "description": "Two buttons on every answer. TL;DR shows a two-sentence summary above the composer and reads it aloud. Walk opens full-screen cards, one small topic each, read one after another: swipe or use the arrows, tap a card to pause. Each card gets a figure, loaded after the cards: Sonnet draws a diagram or illustration, or picks a real photo from Wikimedia Commons. An anime host (nekos.best, free) reacts to each card; Auto-next (2 s pause to take a card in) and Anime are toggles in the deck. Better card rewrites the card on screen and may suggest splitting it, which you confirm. Talk back (mic) records your reply; a middleman (Sonnet, low effort, through Meridian) turns it into a clear message using the cards and the last few exchanges, reads it back, and Send posts it to the session with your original words attached. Speech uses the browser's own voice (free); transcription is Voxtral through OpenRouter. English and Arabic."
+  }
+}

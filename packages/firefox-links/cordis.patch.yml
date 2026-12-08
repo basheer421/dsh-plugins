@@ -1,0 +1,5 @@
+# Mounted by profiles that list this bundle. External http(s) link clicks in the GUI open in
+# Firefox (profile pinned by ~/.dsh/firefox-links.json, else the default) instead of the in-app Sidebar Browser or the system default browser.
+- insert:
+    - id: firefox-links
+      name: dsh-firefox-links

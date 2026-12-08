@@ -1,0 +1,5 @@
+# Host-level row: the hq_* tools and the short HQ prompt section reach every preset's agents.
+- insert:
+    - id: dsh-hq
+      name: dsh-hq
+      config: {}

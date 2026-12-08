@@ -1,0 +1,25 @@
+{
+  "name": "dsh-tldr",
+  "version": "0.4.1",
+  "description": "TL;DR and Walk buttons on every answer: a spoken two-sentence summary, or a card-by-card spoken walk-through, using the browser's own voice.",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "lib/client.js", "cordis.patch.yml", "locale/*.json", "icon.svg"],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": ["@deepseek-ai/dsh-client-ui-conversation", "@deepseek-ai/dsh-client-ui-chat"],
+      "platform": "web"
+    }
+  }
+}

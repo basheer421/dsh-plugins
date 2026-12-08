@@ -1,0 +1,6 @@
+# Mounted by profiles that list this bundle. Click the brand seal (top of the sidebar) to pick a
+# theme; each one follows light/dark from Settings > General. The choice lives in this browser's
+# localStorage ("dsh-themes.theme"), so the desktop and the phone can differ.
+- insert:
+    - id: themes
+      name: dsh-themes

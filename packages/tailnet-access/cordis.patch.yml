@@ -1,0 +1,14 @@
+# Reach the Desktop GUI from your phone over the tailnet: http://<this Mac's tailnet IP>:7137
+# The proxy (index.js) requires its own password login (/login, set with set-password.mjs) and
+# attaches DSH's rotating token auth itself, so app restarts never log the phone out.
+# Optional peer allowlist: ~/.dsh/tailnet-access.json {"allowed": ["100.x.y.z", ...]}.
+#
+# DSH's Host/Origin fence must also trust the relay address. Add this row to YOUR profile patch
+# (~/.dsh/profiles/desktop/cordis.patch.yml) with your own tailnet IP / MagicDNS name:
+#   - id: connection
+#     config:
+#       trustedHosts: !!js "['100.x.y.z:7137', 'my-mac.tailXXXX.ts.net:7137', ...ctx.webStartup.trustedHosts]"
+
+- insert:
+    - id: tailnet-access
+      name: dsh-tailnet-access

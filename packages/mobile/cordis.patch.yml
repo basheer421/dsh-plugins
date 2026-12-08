@@ -1,0 +1,5 @@
+# Mounted by profiles that list this bundle. Only touch devices are affected (pointer: coarse);
+# the desktop app and mouse browsers keep the stock layout.
+- insert:
+    - id: mobile
+      name: dsh-mobile

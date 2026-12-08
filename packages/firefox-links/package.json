@@ -1,0 +1,23 @@
+{
+  "name": "dsh-firefox-links",
+  "version": "0.1.0",
+  "description": "Open external links from the DeepSeek Harness GUI in Firefox (optionally a pinned profile, see ~/.dsh/firefox-links.json).",
+  "type": "module",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "files": ["index.js", "lib/client.js", "cordis.patch.yml"],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "inject": [],
+      "platform": "web"
+    }
+  }
+}

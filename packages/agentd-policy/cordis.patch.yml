@@ -1,0 +1,7 @@
+# Mounted by profiles that list this bundle. agentd overrides the config per run with --patch:
+#   - id: agentd-policy
+#     config: { deny: [...], denyPatterns: [...], keepPatterns: [...], useAllow: true, allow: [...], report: /path/tools.json }
+- insert:
+    - id: agentd-policy
+      name: dsh-agentd-policy
+      config: {}

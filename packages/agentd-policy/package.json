@@ -1,0 +1,17 @@
+{
+  "name": "dsh-agentd-policy",
+  "version": "0.1.1",
+  "description": "Tool policy for agentd's headless dsh runs: hide and deny tools by name or pattern, optional allowlist, report the visible tool set.",
+  "type": "module",
+  "main": "index.js",
+  "files": ["index.js", "cordis.patch.yml", "README.md"],
+  "license": "MIT",
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "3.18.5"
+  }
+}

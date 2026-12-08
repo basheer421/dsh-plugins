@@ -1,0 +1,4 @@
+# Mounted by profiles that list this bundle. State lives in ~/.dsh/answer-mode.json.
+- insert:
+    - id: answer-mode
+      name: dsh-answer-mode

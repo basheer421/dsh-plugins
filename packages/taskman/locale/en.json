@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Task Manager",
+    "description": "See what DSH is using: CPU and memory per process with 10 minutes of history, running animations, and the code behind slow frames. One click copies a report.",
+    "detail": "docs/DETAIL.md"
+  }
+}

@@ -1,0 +1,5 @@
+# Mounted by profiles that list this bundle. Registers the `openrouter` recognizer with the
+# experimental Voice Input speech service; pick it as Provider in the Voice Input bundle details.
+- insert:
+    - id: speech-openrouter
+      name: dsh-speech-openrouter

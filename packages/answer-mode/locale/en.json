@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Answer mode",
+    "description": "A chip in the composer sets one answer mode for every chat: Auto (no override), Short (tired: answer only), Medium (answer plus key reasoning) or Explain (think it through and teach). Each new turn tells the agent the mode in force; earlier answers stay as they were unless you regenerate them."
+  }
+}
