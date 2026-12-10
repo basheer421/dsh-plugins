@@ -1,7 +1,7 @@
 {
   "name": "dsh-hq",
-  "version": "0.6.1",
-  "description": "One HQ chat that opens a separate chat per big topic, tracks them, reads them and talks to them, with gold sidebar markers.",
+  "version": "0.7.0",
+  "description": "One HQ chat per workspace that opens a separate chat per big topic, tracks them, reads them and talks to them, with gold sidebar markers.",
   "type": "module",
   "main": "index.js",
   "exports": {

@@ -8,7 +8,7 @@ Plugins for DeepSeek Harness Desktop (macOS), plus cc-brain memory.
 
 | Plugin | What it does |
 |---|---|
-| `hq` | One HQ chat that opens and tracks a chat per topic |
+| `hq` | One HQ chat per workspace; opens and tracks a chat per topic |
 | `answer-mode` | Answer length chip: Auto / Short / Medium / Explain |
 | `themes` | Themes; click the logo at the top of the sidebar |
 | `taskman` | "Tasks" tab: CPU and memory of DSH |
