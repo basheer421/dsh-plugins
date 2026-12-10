@@ -1,5 +1,6 @@
-// dsh-hq client: sidebar markers. HQ chat = gold star + "HQ" tag. Each topic chat HQ opened = a colored
-// number badge after the time (always visible; "#3" is also how HQ refers to it), plus a hover card with
+// dsh-hq client: sidebar markers. Each workspace's HQ chat = gold star + "HQ" tag (the host sends a flat
+// list of HQ session ids, because row seats only receive a sessionId). Each topic chat its HQ opened = a
+// colored number badge after the time (always visible; numbering is per workspace), plus a hover card with
 // the badge and the brief. Row menus get "Mark as HQ", "Track in HQ" / "Stop tracking in HQ", and on topic chats "Change color".
 window.__ModuleLoader__.load({
 	id: "dsh-hq",
@@ -12,7 +13,7 @@ window.__ModuleLoader__.load({
 		const POLL_MS = 8000;
 
 		// ---------- shared state (one fetch loop for every row) ----------
-		let snapshot = { hq: null, chats: {} };
+		let snapshot = { hq: [], chats: {} };
 		const listeners = new Set();
 		const publish = (next) => {
 			snapshot = next;
@@ -23,7 +24,11 @@ window.__ModuleLoader__.load({
 				const res = await fetch(`${BASE}/state`, { method: "POST", body: "{}" });
 				if (!res.ok) return;
 				const next = await res.json();
-				if (JSON.stringify(next) !== JSON.stringify(snapshot)) publish({ hq: next.hq ?? null, chats: next.chats ?? {} });
+				const normalized = {
+					hq: Array.isArray(next.hq) ? next.hq : next.hq ? [next.hq] : [],
+					chats: next.chats ?? {},
+				};
+				if (JSON.stringify(normalized) !== JSON.stringify(snapshot)) publish(normalized);
 			} catch {}
 		}
 		async function post(path, body) {
@@ -45,8 +50,8 @@ window.__ModuleLoader__.load({
 
 		function Leading({ sessionId }) {
 			const s = useHq();
-			if (s.hq === sessionId) {
-				return h("span", { className: "dsh-hq-lead", style: { color: GOLD }, title: "HQ", onClick: stop }, "★");
+			if (s.hq.includes(sessionId)) {
+				return h("span", { className: "dsh-hq-lead", style: { color: GOLD }, title: "HQ for this workspace", onClick: stop }, "★");
 			}
 			// Topic chats show their number badge on the right (Trailing), so this cell stays free for DSH's own
 			// unread dot and running spinner.
@@ -55,7 +60,7 @@ window.__ModuleLoader__.load({
 
 		function Trailing({ sessionId }) {
 			const s = useHq();
-			if (s.hq === sessionId) return h("span", { className: "dsh-hq-tag", "aria-label": "HQ chat" }, "HQ");
+			if (s.hq.includes(sessionId)) return h("span", { className: "dsh-hq-tag", "aria-label": "HQ chat for this workspace" }, "HQ");
 			const c = s.chats[sessionId];
 			if (!c) return null;
 			// Always visible here, unlike the leading cell, which yields to the running/unread dot.
@@ -73,8 +78,8 @@ window.__ModuleLoader__.load({
 
 		function Hover({ sessionId }) {
 			const s = useHq();
-			if (s.hq === sessionId) {
-				return h("div", { className: "dsh-hq-hover" }, h("b", { style: { color: GOLD } }, "★ HQ"), " · the overview chat");
+			if (s.hq.includes(sessionId)) {
+				return h("div", { className: "dsh-hq-hover" }, h("b", { style: { color: GOLD } }, "★ HQ"), " · this workspace's overview chat");
 			}
 			const c = s.chats[sessionId];
 			if (!c) return null;
@@ -94,7 +99,7 @@ window.__ModuleLoader__.load({
 		function MenuItem({ sessionId, useMenuOpenState }) {
 			const s = useHq();
 			const [, setOpen] = useMenuOpenState ? useMenuOpenState() : [null, () => {}];
-			const isHq = s.hq === sessionId;
+			const isHq = s.hq.includes(sessionId);
 			const topic = isHq ? null : s.chats[sessionId];
 			const item = (key, icon, label, onClick, color) =>
 				h(
@@ -115,7 +120,7 @@ window.__ModuleLoader__.load({
 			return h(
 				React.Fragment,
 				null,
-				item("hq", "★", isHq ? "Unmark HQ" : "Mark as HQ", () => void post("mark", { sessionId, hq: !isHq }), GOLD),
+				item("hq", "★", isHq ? "Unmark HQ" : "Mark as HQ (this workspace)", () => void post("mark", { sessionId, hq: !isHq }), GOLD),
 				topic ? item("color", "●", "Change color", () => void post("recolor", { sessionId }), topic.color) : null,
 				isHq ? null : topic
 					? item("track", "⊖", "Stop tracking in HQ", () => void post("track", { sessionId, track: false }))
