@@ -722,11 +722,16 @@ export function apply(ctx) {
       req.on('end', () => { try { resolve(JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}')) } catch (e) { reject(e) } })
       req.on('error', reject)
     })
+    // Older DSH served plugin routes publicly and exposed connection.requestRejection for the check.
+    // DSH 0.3 gates routes in the web server itself (default auth 'required') and removed that method,
+    // so rely on the server's own admission there instead of calling into connection.
+    const manualRejection = typeof web.connection?.requestRejection === 'function'
     const route = (path, handler) => web.effect(() => web.webServer.register({
       kind: 'exact',
       path: `${BASE}/${path}`,
+      ...(manualRejection ? {} : { auth: 'required' }),
       handler: async (req, res) => {
-        const rejection = web.connection.requestRejection(req)
+        const rejection = manualRejection ? web.connection.requestRejection(req) : undefined
         if (rejection) return reply(res, rejection, { error: 'unauthorized' })
         try {
           reply(res, 200, await handler(req))
