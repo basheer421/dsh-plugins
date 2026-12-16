@@ -61,8 +61,9 @@ const controller = {
 }
 
 const routes = new Map()
-const webServer = { register(def) { routes.set(def.path, def.handler); return () => {} } }
-const connection = { requestRejection: () => undefined }
+const webServer = { register(def) { routes.set(def.path, def); return () => {} } }
+// DSH 0.3 removed connection.requestRejection: the web server admits requests itself (auth: 'required').
+const connection = {}
 
 const tools = new Map()
 const ctx = {
@@ -84,8 +85,9 @@ const run = (name, args, exec) => tools.get(name).execute(args, exec)
 
 /** Drive one registered HTTP route with a JSON body and return the parsed reply. */
 async function callRoute(path, body) {
-  const handler = routes.get(`/plugins/dsh-hq/${path}`)
-  assert.ok(handler, `route ${path} registered`)
+  const route = routes.get(`/plugins/dsh-hq/${path}`)
+  assert.ok(route, `route ${path} registered`)
+  const handler = route.handler
   const listeners = { data: [], end: [], error: [] }
   const req = { method: 'POST', on(event, fn) { listeners[event]?.push(fn); return req } }
   const res = { status: 0, body: '', writeHead(status) { this.status = status }, end(text) { this.body = text } }
@@ -176,6 +178,11 @@ test('one HQ per workspace end to end', async (t) => {
     // The stray chat is reachable by id even though it is outside every workspace.
     const readStray = await run('hq_read_chat', { chat: 'session-new5' }, hqExec(0))
     assert.match(readStray, /Chat "Loose topic"/)
+  })
+
+  await t.test('routes rely on the modern web server auth instead of the removed requestRejection', async () => {
+    assert.ok(routes.size >= 4, 'all sidebar routes registered')
+    for (const [path, route] of routes) assert.equal(route.auth, 'required', `${path} requires an authenticated browser session`)
   })
 
   await t.test('the /state payload is the flat HQ id list the sidebar rows consume', async () => {
